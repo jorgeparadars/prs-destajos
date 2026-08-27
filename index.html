@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRS · Control de Destajos</title>
+<style>
+  :root{
+    --ink:#1c1a17;
+    --paper:#faf8f5;
+    --line:#e4ddd2;
+    --line-strong:#c9bfa0;
+    --brick:#a13d2a;
+    --brick-dark:#7e2f20;
+    --clay:#c97a52;
+    --moss:#5c6b4f;
+    --sand:#efe8db;
+    --muted:#7a7268;
+    font-family: 'Iowan Old Style', 'Georgia', serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  header{
+    background:var(--ink);
+    color:var(--sand);
+    padding:22px 20px 18px;
+    position:sticky; top:0; z-index:10;
+    border-bottom:3px solid var(--brick);
+  }
+  header h1{
+    margin:0;
+    font-family: Georgia, 'Iowan Old Style', serif;
+    font-size:1.5rem;
+    letter-spacing:0.01em;
+    font-weight:600;
+  }
+  header .sub{
+    color:#c9bfa6;
+    font-size:0.82rem;
+    margin-top:4px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+  .wrap{ max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
+
+  .chips{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:4px solid var(--brick);
+    border-radius:6px;
+    padding:12px 14px;
+  }
+  .chip.moss{ border-left-color:var(--moss); }
+  .chip .label{
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .chip .value{
+    font-size:1.32rem;
+    font-weight:700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:14px;
+    background:var(--sand);
+    border-bottom:1px solid var(--line);
+  }
+  .filters select, .filters input{
+    font-family:inherit;
+    padding:8px 10px;
+    border:1px solid var(--line-strong, #c9bfa0);
+    border-radius:5px;
+    background:#fff;
+    font-size:0.88rem;
+    color:var(--ink);
+    min-width:140px;
+  }
+  .filters .clear{
+    background:transparent;
+    border:1px solid var(--muted);
+    color:var(--muted);
+    border-radius:5px;
+    padding:8px 12px;
+    font-size:0.82rem;
+    cursor:pointer;
+  }
+  .filters .clear:hover{ background:#fff; }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.88rem;
+  }
+  thead th{
+    text-align:left;
+    padding:10px 12px;
+    background:#fff;
+    color:var(--muted);
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    border-bottom:2px solid var(--ink);
+    position:sticky; top:0;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  thead th:hover{ color:var(--brick); }
+  thead th.num, td.num{ text-align:right; }
+  tbody tr{ border-bottom:1px solid var(--line); }
+  tbody tr:hover{ background:#faf5ee; }
+  tbody tr.imss td{ color:var(--brick); font-style:italic; }
+  td{ padding:9px 12px; white-space:nowrap; }
+  td.wrap-text{ white-space:normal; }
+
+  .semana-head td{
+    background:var(--sand);
+    font-weight:700;
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--line-strong,#c9bfa0);
+  }
+  .semana-head td.num{ font-variant-numeric: tabular-nums; }
+
+  .empty{
+    padding:40px 20px;
+    text-align:center;
+    color:var(--muted);
+  }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.76rem;
+    padding:24px 16px 40px;
+  }
+
+  @media (max-width:640px){
+    header h1{ font-size:1.25rem; }
+    .filters select, .filters input{ flex:1; min-width:110px; }
+    table{ font-size:0.8rem; }
+    td, thead th{ padding:8px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Control de Destajos — PRS</h1>
+  <div class="sub">Todos los montos son pagos reales negociados con el destajista</div>
+</header>
+
+<div class="wrap">
+
+  <div class="chips" id="chips"></div>
+
+  <div class="panel">
+    <div class="filters">
+      <select id="f-obra"><option value="">Todas las obras</option></select>
+      <select id="f-destajista"><option value="">Todos los destajistas</option></select>
+      <input type="date" id="f-desde" title="Desde">
+      <input type="date" id="f-hasta" title="Hasta">
+      <button class="clear" onclick="clearFilters()">Limpiar filtros</button>
+    </div>
+    <div id="table-holder">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th data-k="fecha_corte">Corte</th>
+            <th data-k="obra">Obra</th>
+            <th data-k="destajista">Destajista</th>
+            <th data-k="concepto">Concepto</th>
+            <th class="num" data-k="volumen">Volumen</th>
+            <th data-k="unidad">Unidad</th>
+            <th class="num" data-k="precio_unitario">P.U.</th>
+            <th class="num" data-k="importe">Importe</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none;">Sin registros con estos filtros.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>prs-destajos · datos en vivo desde Supabase</footer>
+
+<script>
+const SUPABASE_URL = "https://kzeculiumpoaeoanwscd.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZWN1bGl1bXBvYWVvYW53c2NkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MTAwODAsImV4cCI6MjA5NTk4NjA4MH0.egJ7PLjP7bWJ5Cs9xp7uZ9sECNiOfDx29d03Cs2rZQE";
+
+let allRows = [];
+let sortKey = "fecha_corte";
+let sortDir = 1;
+
+async function loadData(){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/destajos?select=*&order=fecha_corte.asc`, {
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+    }
+  });
+  if(!res.ok){
+    document.getElementById('table-holder').innerHTML =
+      `<div class="empty">No se pudo conectar a Supabase (${res.status}). Revisa la anon key.</div>`;
+    return;
+  }
+  allRows = await res.json();
+  populateFilterOptions();
+  render();
+}
+
+function populateFilterOptions(){
+  const obras = [...new Set(allRows.map(r=>r.obra).filter(Boolean))].sort();
+  const destajistas = [...new Set(allRows.map(r=>r.destajista).filter(Boolean))].sort();
+  const fObra = document.getElementById('f-obra');
+  const fDest = document.getElementById('f-destajista');
+  obras.forEach(o=>{
+    const opt = document.createElement('option');
+    opt.value = o; opt.textContent = o;
+    fObra.appendChild(opt);
+  });
+  destajistas.forEach(d=>{
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    fDest.appendChild(opt);
+  });
+}
+
+function currentFilters(){
+  return {
+    obra: document.getElementById('f-obra').value,
+    destajista: document.getElementById('f-destajista').value,
+    desde: document.getElementById('f-desde').value,
+    hasta: document.getElementById('f-hasta').value,
+  };
+}
+
+function filteredRows(){
+  const f = currentFilters();
+  return allRows.filter(r=>{
+    if(f.obra && r.obra !== f.obra) return false;
+    if(f.destajista && r.destajista !== f.destajista) return false;
+    if(f.desde && r.fecha_corte < f.desde) return false;
+    if(f.hasta && r.fecha_corte > f.hasta) return false;
+    return true;
+  });
+}
+
+function fmtMoney(n){
+  if(n === null || n === undefined) return "";
+  const num = Number(n);
+  const sign = num < 0 ? "-" : "";
+  return sign + "$" + Math.abs(num).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function fmtDate(d){
+  if(!d) return "";
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+function render(){
+  const rows = filteredRows();
+  renderChips(rows);
+  renderTable(rows);
+}
+
+function renderChips(rows){
+  const totalPagado = rows.reduce((s,r)=> s + Number(r.importe || 0), 0);
+  const obrasSet = new Set(rows.map(r=>r.obra).filter(Boolean));
+  const destajistasSet = new Set(rows.map(r=>r.destajista).filter(Boolean));
+  const cortesSet = new Set(rows.map(r=> r.obra+'|'+r.destajista+'|'+r.fecha_corte));
+
+  const chips = [
+    {label:'Total pagado', value: fmtMoney(totalPagado), cls:'brick'},
+    {label:'Obras', value: obrasSet.size, cls:'moss'},
+    {label:'Destajistas', value: destajistasSet.size, cls:'moss'},
+    {label:'Cortes registrados', value: cortesSet.size, cls:'moss'},
+  ];
+
+  document.getElementById('chips').innerHTML = chips.map(c=>`
+    <div class="chip ${c.cls==='moss'?'moss':''}">
+      <div class="label">${c.label}</div>
+      <div class="value">${c.value}</div>
+    </div>
+  `).join('');
+}
+
+function renderTable(rows){
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('empty');
+
+  if(rows.length === 0){
+    tbody.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  // group by corte (obra + destajista + fecha_corte), preserving chronological order
+  const groups = new Map();
+  const orderedKeys = [];
+  rows.forEach(r=>{
+    const key = `${r.obra}|${r.destajista}|${r.fecha_corte}`;
+    if(!groups.has(key)){
+      groups.set(key, []);
+      orderedKeys.push(key);
+    }
+    groups.get(key).push(r);
+  });
+
+  orderedKeys.sort((a,b)=>{
+    const da = a.split('|')[2], db = b.split('|')[2];
+    return sortDir * (da < db ? -1 : da > db ? 1 : 0);
+  });
+
+  let html = "";
+  orderedKeys.forEach(key=>{
+    const [obra, destajista, fecha] = key.split('|');
+    const items = groups.get(key);
+    const total = items.reduce((s,r)=> s + Number(r.importe||0), 0);
+
+    items.forEach(r=>{
+      const isImss = (r.concepto||'').toUpperCase() === 'IMSS';
+      html += `<tr class="${isImss?'imss':''}">
+        <td>${fmtDate(r.fecha_corte)}</td>
+        <td>${r.obra||''}</td>
+        <td>${r.destajista||''}</td>
+        <td class="wrap-text">${r.concepto||''}</td>
+        <td class="num">${r.volumen ?? ''}</td>
+        <td>${r.unidad||''}</td>
+        <td class="num">${r.precio_unitario!=null ? fmtMoney(r.precio_unitario) : ''}</td>
+        <td class="num">${fmtMoney(r.importe)}</td>
+      </tr>`;
+    });
+
+    html += `<tr class="semana-head">
+      <td colspan="7">Total pagado — ${destajista} — corte ${fmtDate(fecha)} (${obra})</td>
+      <td class="num">${fmtMoney(total)}</td>
+    </tr>`;
+  });
+
+  tbody.innerHTML = html;
+}
+
+function clearFilters(){
+  document.getElementById('f-obra').value = "";
+  document.getElementById('f-destajista').value = "";
+  document.getElementById('f-desde').value = "";
+  document.getElementById('f-hasta').value = "";
+  render();
+}
+
+document.getElementById('f-obra').addEventListener('change', render);
+document.getElementById('f-destajista').addEventListener('change', render);
+document.getElementById('f-desde').addEventListener('change', render);
+document.getElementById('f-hasta').addEventListener('change', render);
+
+document.querySelectorAll('thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    sortDir = sortDir * -1;
+    render();
+  });
+});
+
+loadData();
+</script>
+</body>
+</html>
