@@ -114,6 +114,12 @@
   }
   .filters .clear:hover{ background:#fff; }
 
+  #table-holder{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .scroll-hint{ display:none; }
+
   table{
     width:100%;
     border-collapse:collapse;
@@ -140,6 +146,16 @@
   td{ padding:9px 12px; white-space:nowrap; }
   td.wrap-text{ white-space:normal; }
 
+  /* Importe queda fijo a la derecha al deslizar, para siempre ver el total */
+  thead th:last-child, tbody td:last-child{
+    position:sticky;
+    right:0;
+    background:#fff;
+    box-shadow:-6px 0 6px -6px rgba(0,0,0,0.18);
+  }
+  thead th:last-child{ z-index:3; }
+  tbody tr:hover td:last-child{ background:#faf5ee; }
+
   .semana-head td{
     background:var(--sand);
     font-weight:700;
@@ -147,6 +163,7 @@
     border-bottom:1px solid var(--line-strong,#c9bfa0);
   }
   .semana-head td.num{ font-variant-numeric: tabular-nums; }
+  .semana-head td:last-child{ background:var(--sand); }
 
   .empty{
     padding:40px 20px;
@@ -166,6 +183,14 @@
     .filters select, .filters input{ flex:1; min-width:110px; }
     table{ font-size:0.8rem; }
     td, thead th{ padding:8px 8px; }
+    .scroll-hint{
+      display:block;
+      text-align:center;
+      font-size:0.72rem;
+      color:var(--muted);
+      padding:8px 0 0;
+      font-style:italic;
+    }
   }
 
   #login-screen{
@@ -238,10 +263,10 @@
     <div class="filters">
       <select id="f-obra"><option value="">Todas las obras</option></select>
       <select id="f-destajista"><option value="">Todos los destajistas</option></select>
-      <input type="date" id="f-desde" title="Desde">
-      <input type="date" id="f-hasta" title="Hasta">
+      <select id="f-corte"><option value="">Todos los cortes</option></select>
       <button class="clear" onclick="clearFilters()">Limpiar filtros</button>
     </div>
+    <div class="scroll-hint">← desliza para ver más →</div>
     <div id="table-holder">
       <table id="tbl">
         <thead>
@@ -378,8 +403,10 @@ async function loadData(){
 function populateFilterOptions(){
   const obras = [...new Set(allRows.map(r=>r.obra).filter(Boolean))].sort();
   const destajistas = [...new Set(allRows.map(r=>r.destajista).filter(Boolean))].sort();
+  const cortes = [...new Set(allRows.map(r=>r.fecha_corte).filter(Boolean))].sort().reverse();
   const fObra = document.getElementById('f-obra');
   const fDest = document.getElementById('f-destajista');
+  const fCorte = document.getElementById('f-corte');
   obras.forEach(o=>{
     const opt = document.createElement('option');
     opt.value = o; opt.textContent = o;
@@ -390,14 +417,18 @@ function populateFilterOptions(){
     opt.value = d; opt.textContent = d;
     fDest.appendChild(opt);
   });
+  cortes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = fmtDate(c);
+    fCorte.appendChild(opt);
+  });
 }
 
 function currentFilters(){
   return {
     obra: document.getElementById('f-obra').value,
     destajista: document.getElementById('f-destajista').value,
-    desde: document.getElementById('f-desde').value,
-    hasta: document.getElementById('f-hasta').value,
+    corte: document.getElementById('f-corte').value,
   };
 }
 
@@ -406,8 +437,7 @@ function filteredRows(){
   return allRows.filter(r=>{
     if(f.obra && r.obra !== f.obra) return false;
     if(f.destajista && r.destajista !== f.destajista) return false;
-    if(f.desde && r.fecha_corte < f.desde) return false;
-    if(f.hasta && r.fecha_corte > f.hasta) return false;
+    if(f.corte && r.fecha_corte !== f.corte) return false;
     return true;
   });
 }
@@ -512,15 +542,13 @@ function renderTable(rows){
 function clearFilters(){
   document.getElementById('f-obra').value = "";
   document.getElementById('f-destajista').value = "";
-  document.getElementById('f-desde').value = "";
-  document.getElementById('f-hasta').value = "";
+  document.getElementById('f-corte').value = "";
   render();
 }
 
 document.getElementById('f-obra').addEventListener('change', render);
 document.getElementById('f-destajista').addEventListener('change', render);
-document.getElementById('f-desde').addEventListener('change', render);
-document.getElementById('f-hasta').addEventListener('change', render);
+document.getElementById('f-corte').addEventListener('change', render);
 
 document.querySelectorAll('thead th').forEach(th=>{
   th.addEventListener('click', ()=>{
