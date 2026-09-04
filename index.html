@@ -178,9 +178,60 @@
     padding:24px 16px 40px;
   }
 
+  .filters button.corte-trigger{
+    font-family:inherit;
+    padding:8px 10px;
+    border:1px solid var(--line-strong, #c9bfa0);
+    border-radius:5px;
+    background:#fff;
+    font-size:0.88rem;
+    color:var(--ink);
+    min-width:140px;
+    text-align:left;
+    cursor:pointer;
+  }
+  .filters button.corte-trigger:hover{ border-color:var(--brick); }
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(28,26,23,0.55); display:flex;
+    align-items:flex-start; justify-content:center; padding:40px 16px; z-index:20;
+    overflow-y:auto;
+  }
+  .modal-overlay[hidden]{ display:none; }
+  .modal-card{
+    background:#fff; border-radius:12px; width:100%; max-width:420px;
+    padding:18px 18px 22px;
+  }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .modal-head h2{ margin:0; font-size:16px; color:var(--ink); font-family: Georgia, 'Iowan Old Style', serif; }
+  .modal-close{
+    border:none; background:var(--sand); color:var(--ink); border-radius:50%;
+    width:26px; height:26px; font-size:13px; cursor:pointer; flex:none;
+  }
+  .ms-quick{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .ms-quick button{
+    font-family:inherit; font-size:0.78rem; padding:6px 10px; border-radius:20px;
+    border:1px solid var(--line-strong,#c9bfa0); background:var(--sand); color:var(--ink); cursor:pointer;
+  }
+  .ms-quick button:hover{ background:#fff; border-color:var(--brick); }
+  .ms-options{
+    max-height:45vh; overflow-y:auto; border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line); padding:4px 0; margin-bottom:14px;
+  }
+  .ms-option{
+    display:flex; align-items:center; gap:10px; padding:9px 4px; font-size:0.9rem; cursor:pointer;
+  }
+  .ms-option:hover{ background:var(--sand); }
+  .ms-option input{ width:17px; height:17px; accent-color:var(--brick); cursor:pointer; flex:none; }
+  #corte-apply{
+    width:100%; background:var(--brick); color:#fff; border:none;
+    border-radius:6px; padding:10px; font-size:14px; font-weight:650; cursor:pointer; font-family:inherit;
+  }
+  #corte-apply:hover{ background:var(--brick-dark); }
+
   @media (max-width:640px){
     header h1{ font-size:1.25rem; }
-    .filters select, .filters input{ flex:1; min-width:110px; }
+    .filters select, .filters input, .filters button.corte-trigger{ flex:1; min-width:110px; }
     table{ font-size:0.8rem; }
     td, thead th{ padding:8px 8px; }
     .scroll-hint{
@@ -191,6 +242,7 @@
       padding:8px 0 0;
       font-style:italic;
     }
+    .modal-card{ max-width:none; }
   }
 
   #login-screen{
@@ -263,10 +315,27 @@
     <div class="filters">
       <select id="f-obra"><option value="">Todas las obras</option></select>
       <select id="f-destajista"><option value="">Todos los destajistas</option></select>
-      <select id="f-corte"><option value="">Todos los cortes</option></select>
+      <button type="button" id="corte-btn" class="corte-trigger">Todos los cortes</button>
       <button class="clear" onclick="clearFilters()">Limpiar filtros</button>
     </div>
     <div class="scroll-hint">← desliza para ver más →</div>
+
+    <div id="corte-modal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Filtrar por corte</h2>
+          <button type="button" id="corte-modal-close" class="modal-close">✕</button>
+        </div>
+        <div class="ms-quick">
+          <button type="button" class="quick-btn" data-n="4">Últimas 4 semanas</button>
+          <button type="button" class="quick-btn" data-n="8">Últimas 8 semanas</button>
+          <button type="button" class="quick-btn" data-n="12">Últimas 12 semanas</button>
+          <button type="button" class="quick-btn" data-n="0">Todas</button>
+        </div>
+        <div id="corte-options" class="ms-options"></div>
+        <button type="button" id="corte-apply">Aplicar</button>
+      </div>
+    </div>
     <div id="table-holder">
       <table id="tbl">
         <thead>
@@ -400,13 +469,14 @@ async function loadData(){
   render();
 }
 
+let ALL_CORTES = [];
+
 function populateFilterOptions(){
   const obras = [...new Set(allRows.map(r=>r.obra).filter(Boolean))].sort();
   const destajistas = [...new Set(allRows.map(r=>r.destajista).filter(Boolean))].sort();
-  const cortes = [...new Set(allRows.map(r=>r.fecha_corte).filter(Boolean))].sort().reverse();
+  ALL_CORTES = [...new Set(allRows.map(r=>r.fecha_corte).filter(Boolean))].sort().reverse();
   const fObra = document.getElementById('f-obra');
   const fDest = document.getElementById('f-destajista');
-  const fCorte = document.getElementById('f-corte');
   obras.forEach(o=>{
     const opt = document.createElement('option');
     opt.value = o; opt.textContent = o;
@@ -417,18 +487,59 @@ function populateFilterOptions(){
     opt.value = d; opt.textContent = d;
     fDest.appendChild(opt);
   });
-  cortes.forEach(c=>{
-    const opt = document.createElement('option');
-    opt.value = c; opt.textContent = fmtDate(c);
-    fCorte.appendChild(opt);
+  buildCorteOptions();
+}
+
+// ---- Filtro de corte (selección múltiple) ----
+const SELECTED_CORTES = new Set();
+
+function buildCorteOptions(){
+  const holder = document.getElementById('corte-options');
+  holder.innerHTML = '';
+  ALL_CORTES.forEach(c=>{
+    const label = document.createElement('label');
+    label.className = 'ms-option';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = c;
+    cb.checked = SELECTED_CORTES.has(c);
+    cb.addEventListener('change', ()=>{
+      if(cb.checked) SELECTED_CORTES.add(c); else SELECTED_CORTES.delete(c);
+      updateCorteLabel();
+      render();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(fmtDate(c)));
+    holder.appendChild(label);
   });
+  updateCorteLabel();
+}
+
+function updateCorteLabel(){
+  const btn = document.getElementById('corte-btn');
+  if(SELECTED_CORTES.size === 0){
+    btn.textContent = 'Todos los cortes';
+  } else if(SELECTED_CORTES.size === 1){
+    btn.textContent = 'Corte: ' + fmtDate([...SELECTED_CORTES][0]);
+  } else {
+    btn.textContent = SELECTED_CORTES.size + ' cortes seleccionados';
+  }
+}
+
+function setCorteSelection(cortesToSelect){
+  SELECTED_CORTES.clear();
+  cortesToSelect.forEach(c=>SELECTED_CORTES.add(c));
+  document.querySelectorAll('#corte-options input[type=checkbox]').forEach(cb=>{
+    cb.checked = SELECTED_CORTES.has(cb.value);
+  });
+  updateCorteLabel();
+  render();
 }
 
 function currentFilters(){
   return {
     obra: document.getElementById('f-obra').value,
     destajista: document.getElementById('f-destajista').value,
-    corte: document.getElementById('f-corte').value,
   };
 }
 
@@ -437,7 +548,7 @@ function filteredRows(){
   return allRows.filter(r=>{
     if(f.obra && r.obra !== f.obra) return false;
     if(f.destajista && r.destajista !== f.destajista) return false;
-    if(f.corte && r.fecha_corte !== f.corte) return false;
+    if(SELECTED_CORTES.size > 0 && !SELECTED_CORTES.has(r.fecha_corte)) return false;
     return true;
   });
 }
@@ -542,13 +653,32 @@ function renderTable(rows){
 function clearFilters(){
   document.getElementById('f-obra').value = "";
   document.getElementById('f-destajista').value = "";
-  document.getElementById('f-corte').value = "";
+  setCorteSelection([]);
   render();
 }
 
 document.getElementById('f-obra').addEventListener('change', render);
 document.getElementById('f-destajista').addEventListener('change', render);
-document.getElementById('f-corte').addEventListener('change', render);
+
+document.getElementById('corte-btn').addEventListener('click', ()=>{
+  document.getElementById('corte-modal').hidden = false;
+});
+document.getElementById('corte-modal-close').addEventListener('click', ()=>{
+  document.getElementById('corte-modal').hidden = true;
+});
+document.getElementById('corte-apply').addEventListener('click', ()=>{
+  document.getElementById('corte-modal').hidden = true;
+});
+document.getElementById('corte-modal').addEventListener('click', (e)=>{
+  if(e.target.id === 'corte-modal') e.target.hidden = true;
+});
+document.querySelectorAll('.quick-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const n = Number(btn.dataset.n);
+    if(n === 0){ setCorteSelection([]); }
+    else { setCorteSelection(ALL_CORTES.slice(0, n)); }
+  });
+});
 
 document.querySelectorAll('thead th').forEach(th=>{
   th.addEventListener('click', ()=>{
