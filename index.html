@@ -1,723 +1,246 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRS · Control de Destajos</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNjIyMWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWMxYTE3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibGFkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmFmOGY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2VmZThkYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDwhLS0gYmFkZ2UgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwNCIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9Ijk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTNkMmEiIHN0cm9rZS13aWR0aD0iMTAiLz4KCiAgPCEtLSBtYXNvbidzIHRyb3dlbCwgcm90YXRlZCBmb3IgYSBoYW5kLXdvcmtlZCBmZWVsIC0tPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKC0zOCAyNTYgMjU2KSI+CiAgICA8IS0tIGhhbmRsZSBncmlwIC0tPgogICAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjExOCIgcng9IjM0IiByeT0iNDYiIGZpbGw9IiNjOTdhNTIiLz4KICAgIDxlbGxpcHNlIGN4PSIyNTYiIGN5PSIxMTgiIHJ4PSIzNCIgcnk9IjQ2IiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZTJmMjAiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPCEtLSBmZXJydWxlIC8gbmVjayAtLT4KICAgIDxyZWN0IHg9IjI0NCIgeT0iMTU2IiB3aWR0aD0iMjQiIGhlaWdodD0iNDYiIHJ4PSI2IiBmaWxsPSIjNWM0NjMyIi8+CiAgICA8cGF0aCBkPSJNIDIzMiAxOTggTCAyODAgMTk4IEwgMzAwIDIyNCBMIDIxMiAyMjQgWiIgZmlsbD0iIzdlMmYyMCIvPgoKICAgIDwhLS0gYmxhZGU6IGNsYXNzaWMgcG9pbnRlZCByZWN0YW5ndWxhciBmaW5pc2hpbmcgdHJvd2VsIC0tPgogICAgPHBhdGggZD0iTSAxNjggMjI0CiAgICAgICAgICAgICBMIDM0NCAyMjQKICAgICAgICAgICAgIEwgMzYwIDI0MAogICAgICAgICAgICAgTCAzMjggMzk2CiAgICAgICAgICAgICBMIDI1NiA0MzAKICAgICAgICAgICAgIEwgMTg0IDM5NgogICAgICAgICAgICAgTCAxNTIgMjQwCiAgICAgICAgICAgICBaIgogICAgICAgICAgZmlsbD0idXJsKCNibGFkZSkiIHN0cm9rZT0iI2M5YmZhMCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CgogICAgPCEtLSBzdWJ0bGUgaGlnaGxpZ2h0IGxpbmUgb24gdGhlIGJsYWRlIC0tPgogICAgPHBhdGggZD0iTSAxOTYgMjQ2IEwgMzE2IDI0NiIgc3Ryb2tlPSIjYzliZmEwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC43Ii8+CiAgPC9nPgoKICA8IS0tIHNtYWxsIG1vcnRhciBmbGVja3MgZm9yIGEgIndvcmtlZCIgdGV4dHVyZSAtLT4KICA8Y2lyY2xlIGN4PSIxMzAiIGN5PSIzODAiIHI9IjciIGZpbGw9IiNjOTdhNTIiIG9wYWNpdHk9IjAuODUiLz4KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSI0MTAiIHI9IjQuNSIgZmlsbD0iI2ExM2QyYSIgb3BhY2l0eT0iMC44NSIvPgogIDxjaXJjbGUgY3g9IjM4MiIgY3k9IjE0MCIgcj0iNiIgZmlsbD0iI2M5N2E1MiIgb3BhY2l0eT0iMC43Ii8+Cjwvc3ZnPgo=">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEo0lEQVRYhb2XW2wUZRTHf9/M7GW6u91tKQ1LI1TuUsGIWNYWapVCL2A0+mL0gcQXQzA+gIqIMWqgVQmJD4IPvOiD8fKgQUAfVCxgGgNYQGi2obZiaUBLS1vK3mZn5vOBLXTpdrtNVs/kJDNnvjn//7l8lxGMk9UV5Q0VDq25SFMXG9LWbRDkQRSwHYhov2X92hGXW0529lwceycAamvRZg/O/3aOU208FTHoMyxkPpDTSbBId7CsQLMuRI03D3Zceg9ABQj55h8u0kTjkaE4I5bMOziABAaSNn/ETKW60F3nDxRGuq4Nt4nqpXMbV+vO7765HvtPgDOJrgg2Frmtg9cj89SmspKvzkeTwRHr/4IHU4IihFKuuxYqflUsvpyq+f+p4ViSUk3UaKYUuswSvFsRVJV40FRB+0CEgaSdtyzYEq/GFFPtiTkBnqxagEBQeamfz89doTti5IUEoCiS7FfQX4BIcbyvvJSGecUoYqqvbl33BHQ8LjXrGGUqiv03Y2nPKxYGmePWcgrvyo0YEcPMngIga7cc7xumq3fw9gdDsQRJW04YpyAI+H23spWymZZE2ln8Axp37jNKX9zi0/ZeHhsYxenSOBs1MXUXMh69Pcbn87D91c2sXFFJZ/h3tm5vxrZza9acctkdMegO/wPAkjI/5aU+ZhpJfNLGcW85z730IqGqOgSSGTODNNX/wuHvW3MikOqB3Gdwz9URvP0jLHfAoxvWsq15Fysr15CI30ACLpdOQ/1aFEXk4A8UKWE6OlcTzFah4oVNbHz5dWbNKsO2TNx6IWPBVIZqqK9bk5O/KWfB3RIoKebhV7axYdMWVE3gcOi4dW/aGJdLp6lxLYqYejefFoGq0INs3dNCTdMzRCNDeLzFaA4nd1bSO+28KlRD/bqa/BF4/tmn2N3cwtL7H8JIxPD5ZyLGR5g2lSTOHLOgQG61r15TTXB2OQ6nToEnkAaWmQSEQqtZv656Up8pArl1/+W//iQRi6RAZAa8lG2c0enSaWyoQxFM8DemOZeg5YP97N+3l8Hrf49DzrSEyTRzoc+HqqmT+lUm55autpR8fOAzWna9S09PeELNJ1KRSNviaOsJjKQ52Uo89V5wtx46cpSdb7zFmd+OZ0hAej+caT/JF18ezroXZC1BqdfN8qB/gr39bAevbX+H461HkBnXfIltW/z08zESRjIbBOqqYPHb4WjmA0bctBiKJzEzgIyM3qT1WBvBWT4WLFxye0oaiSg93Z2cPt3Gh/s+wbKsScGXeJxoAmwmyYRlSyzbIuhSuZqY6Gj0ZpQdO9+nv/8aRYEiensvc+bcBc6dv0g8nsgaeUqkpkgRUcGX7VB8NT55FKZpsWfvgVzA0kQAGiKq9BvmiQqPazp9mBed69YYNu2w0jZsbK7waJau5OU3MCcRQMjvpiMS36EOjY6OePzeaG1AX98VM7CyndHzBL6hxENfPHnoh66+3SpA98CNNp/Hazw+Q6+1bZRBwyI/p/904HJdo37GLfCvO3ufBuy0vD8wr2zRsgLHR6UO7RHTlgU2ctrnhUyiCCE1IaLDph0+H4nvONVz5cexd/8Cfii8XjkP7tMAAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEo0lEQVRYhb2XW2wUZRTHf9/M7GW6u91tKQ1LI1TuUsGIWNYWapVCL2A0+mL0gcQXQzA+gIqIMWqgVQmJD4IPvOiD8fKgQUAfVCxgGgNYQGi2obZiaUBLS1vK3mZn5vOBLXTpdrtNVs/kJDNnvjn//7l8lxGMk9UV5Q0VDq25SFMXG9LWbRDkQRSwHYhov2X92hGXW0529lwceycAamvRZg/O/3aOU208FTHoMyxkPpDTSbBId7CsQLMuRI03D3Zceg9ABQj55h8u0kTjkaE4I5bMOziABAaSNn/ETKW60F3nDxRGuq4Nt4nqpXMbV+vO7765HvtPgDOJrgg2Frmtg9cj89SmspKvzkeTwRHr/4IHU4IihFKuuxYqflUsvpyq+f+p4ViSUk3UaKYUuswSvFsRVJV40FRB+0CEgaSdtyzYEq/GFFPtiTkBnqxagEBQeamfz89doTti5IUEoCiS7FfQX4BIcbyvvJSGecUoYqqvbl33BHQ8LjXrGGUqiv03Y2nPKxYGmePWcgrvyo0YEcPMngIga7cc7xumq3fw9gdDsQRJW04YpyAI+H23spWymZZE2ln8Axp37jNKX9zi0/ZeHhsYxenSOBs1MXUXMh69Pcbn87D91c2sXFFJZ/h3tm5vxrZza9acctkdMegO/wPAkjI/5aU+ZhpJfNLGcW85z730IqGqOgSSGTODNNX/wuHvW3MikOqB3Gdwz9URvP0jLHfAoxvWsq15Fysr15CI30ACLpdOQ/1aFEXk4A8UKWE6OlcTzFah4oVNbHz5dWbNKsO2TNx6IWPBVIZqqK9bk5O/KWfB3RIoKebhV7axYdMWVE3gcOi4dW/aGJdLp6lxLYqYejefFoGq0INs3dNCTdMzRCNDeLzFaA4nd1bSO+28KlRD/bqa/BF4/tmn2N3cwtL7H8JIxPD5ZyLGR5g2lSTOHLOgQG61r15TTXB2OQ6nToEnkAaWmQSEQqtZv656Up8pArl1/+W//iQRi6RAZAa8lG2c0enSaWyoQxFM8DemOZeg5YP97N+3l8Hrf49DzrSEyTRzoc+HqqmT+lUm55autpR8fOAzWna9S09PeELNJ1KRSNviaOsJjKQ52Uo89V5wtx46cpSdb7zFmd+OZ0hAej+caT/JF18ezroXZC1BqdfN8qB/gr39bAevbX+H461HkBnXfIltW/z08zESRjIbBOqqYPHb4WjmA0bctBiKJzEzgIyM3qT1WBvBWT4WLFxye0oaiSg93Z2cPt3Gh/s+wbKsScGXeJxoAmwmyYRlSyzbIuhSuZqY6Gj0ZpQdO9+nv/8aRYEiensvc+bcBc6dv0g8nsgaeUqkpkgRUcGX7VB8NT55FKZpsWfvgVzA0kQAGiKq9BvmiQqPazp9mBed69YYNu2w0jZsbK7waJau5OU3MCcRQMjvpiMS36EOjY6OePzeaG1AX98VM7CyndHzBL6hxENfPHnoh66+3SpA98CNNp/Hazw+Q6+1bZRBwyI/p/904HJdo37GLfCvO3ufBuy0vD8wr2zRsgLHR6UO7RHTlgU2ctrnhUyiCCE1IaLDph0+H4nvONVz5cexd/8Cfii8XjkP7tMAAAAASUVORK5CYII=">
+<link rel="icon" href="prs-destajos-icon.svg">
+<link rel="apple-touch-icon" href="prs-destajos-icon-512.png">
 <style>
-  :root{
-    --ink:#1c1a17;
-    --paper:#faf8f5;
-    --line:#e4ddd2;
-    --line-strong:#c9bfa0;
-    --brick:#a13d2a;
-    --brick-dark:#7e2f20;
-    --clay:#c97a52;
-    --moss:#5c6b4f;
-    --sand:#efe8db;
-    --muted:#7a7268;
-    font-family: 'Iowan Old Style', 'Georgia', serif;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-  header{
-    background:var(--ink);
-    color:var(--sand);
-    padding:22px 20px 18px;
-    position:sticky; top:0; z-index:10;
-    border-bottom:3px solid var(--brick);
-  }
-  header h1{
-    margin:0;
-    font-family: Georgia, 'Iowan Old Style', serif;
-    font-size:1.5rem;
-    letter-spacing:0.01em;
-    font-weight:600;
-  }
-  header .sub{
-    color:#c9bfa6;
-    font-size:0.82rem;
-    margin-top:4px;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-  }
-  .wrap{ max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
-
-  .chips{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
-    gap:10px;
-    margin-bottom:22px;
-  }
-  .chip{
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:4px solid var(--brick);
-    border-radius:6px;
-    padding:12px 14px;
-  }
-  .chip.moss{ border-left-color:var(--moss); }
-  .chip .label{
-    font-size:0.68rem;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--muted);
-    margin-bottom:4px;
-  }
-  .chip .value{
-    font-size:1.32rem;
-    font-weight:700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .panel{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:8px;
-    overflow:hidden;
-    margin-bottom:18px;
-  }
-  .filters{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    padding:14px;
-    background:var(--sand);
-    border-bottom:1px solid var(--line);
-  }
-  .filters select, .filters input{
-    font-family:inherit;
-    padding:8px 10px;
-    border:1px solid var(--line-strong, #c9bfa0);
-    border-radius:5px;
-    background:#fff;
-    font-size:0.88rem;
-    color:var(--ink);
-    min-width:140px;
-  }
-  .filters .clear{
-    background:transparent;
-    border:1px solid var(--muted);
-    color:var(--muted);
-    border-radius:5px;
-    padding:8px 12px;
-    font-size:0.82rem;
-    cursor:pointer;
-  }
-  .filters .clear:hover{ background:#fff; }
-
-  #table-holder{
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-  }
-  .scroll-hint{ display:none; }
-
-  table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:0.88rem;
-  }
-  thead th{
-    text-align:left;
-    padding:10px 12px;
-    background:#fff;
-    color:var(--muted);
-    font-size:0.7rem;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    border-bottom:2px solid var(--ink);
-    position:sticky; top:0;
-    cursor:pointer;
-    white-space:nowrap;
-  }
-  thead th:hover{ color:var(--brick); }
-  thead th.num, td.num{ text-align:right; }
-  tbody tr{ border-bottom:1px solid var(--line); }
-  tbody tr:hover{ background:#faf5ee; }
-  tbody tr.imss td{ color:var(--brick); font-style:italic; }
-  td{ padding:9px 12px; white-space:nowrap; }
-  td.wrap-text{ white-space:normal; }
-
-  /* Importe queda fijo a la derecha al deslizar, para siempre ver el total */
-  thead th:last-child, tbody td:last-child{
-    position:sticky;
-    right:0;
-    background:#fff;
-    box-shadow:-6px 0 6px -6px rgba(0,0,0,0.18);
-  }
-  thead th:last-child{ z-index:3; }
-  tbody tr:hover td:last-child{ background:#faf5ee; }
-
-  .semana-head td{
-    background:var(--sand);
-    font-weight:700;
-    border-top:2px solid var(--ink);
-    border-bottom:1px solid var(--line-strong,#c9bfa0);
-  }
-  .semana-head td.num{ font-variant-numeric: tabular-nums; }
-  .semana-head td:last-child{ background:var(--sand); }
-
-  .empty{
-    padding:40px 20px;
-    text-align:center;
-    color:var(--muted);
-  }
-
-  footer{
-    text-align:center;
-    color:var(--muted);
-    font-size:0.76rem;
-    padding:24px 16px 40px;
-  }
-
-  .filters button.corte-trigger{
-    font-family:inherit;
-    padding:8px 10px;
-    border:1px solid var(--line-strong, #c9bfa0);
-    border-radius:5px;
-    background:#fff;
-    font-size:0.88rem;
-    color:var(--ink);
-    min-width:140px;
-    text-align:left;
-    cursor:pointer;
-  }
-  .filters button.corte-trigger:hover{ border-color:var(--brick); }
-
-  .modal-overlay{
-    position:fixed; inset:0; background:rgba(28,26,23,0.55); display:flex;
-    align-items:flex-start; justify-content:center; padding:40px 16px; z-index:20;
-    overflow-y:auto;
-  }
-  .modal-overlay[hidden]{ display:none; }
-  .modal-card{
-    background:#fff; border-radius:12px; width:100%; max-width:420px;
-    padding:18px 18px 22px;
-  }
-  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-  .modal-head h2{ margin:0; font-size:16px; color:var(--ink); font-family: Georgia, 'Iowan Old Style', serif; }
-  .modal-close{
-    border:none; background:var(--sand); color:var(--ink); border-radius:50%;
-    width:26px; height:26px; font-size:13px; cursor:pointer; flex:none;
-  }
-  .ms-quick{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
-  .ms-quick button{
-    font-family:inherit; font-size:0.78rem; padding:6px 10px; border-radius:20px;
-    border:1px solid var(--line-strong,#c9bfa0); background:var(--sand); color:var(--ink); cursor:pointer;
-  }
-  .ms-quick button:hover{ background:#fff; border-color:var(--brick); }
-  .ms-options{
-    max-height:45vh; overflow-y:auto; border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line); padding:4px 0; margin-bottom:14px;
-  }
-  .ms-option{
-    display:flex; align-items:center; gap:10px; padding:9px 4px; font-size:0.9rem; cursor:pointer;
-  }
-  .ms-option:hover{ background:var(--sand); }
-  .ms-option input{ width:17px; height:17px; accent-color:var(--brick); cursor:pointer; flex:none; }
-  #corte-apply{
-    width:100%; background:var(--brick); color:#fff; border:none;
-    border-radius:6px; padding:10px; font-size:14px; font-weight:650; cursor:pointer; font-family:inherit;
-  }
-  #corte-apply:hover{ background:var(--brick-dark); }
-
-  @media (max-width:640px){
-    header h1{ font-size:1.25rem; }
-    .filters select, .filters input, .filters button.corte-trigger{ flex:1; min-width:110px; }
-    table{ font-size:0.8rem; }
-    td, thead th{ padding:8px 8px; }
-    .scroll-hint{
-      display:block;
-      text-align:center;
-      font-size:0.72rem;
-      color:var(--muted);
-      padding:8px 0 0;
-      font-style:italic;
-    }
-    .modal-card{ max-width:none; }
-  }
-
-  #login-screen{
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:var(--ink); padding:16px;
-  }
-  #login-screen[hidden]{ display:none; }
-  .login-card{
-    background:#fff; border-radius:12px; padding:28px 24px; width:100%; max-width:320px;
-    box-shadow:0 4px 18px rgba(0,0,0,0.28); border-top:4px solid var(--brick);
-  }
-  .login-card h1{ margin:0 0 4px; font-size:17px; color:var(--ink); font-family: Georgia, 'Iowan Old Style', serif; }
-  .login-card p{ margin:0 0 18px; font-size:12px; color:var(--muted); }
-  .login-card label{ display:block; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; margin:12px 0 4px; }
-  .login-card input{
-    width:100%; font-size:14px; padding:9px 10px; border-radius:5px; border:1px solid var(--line-strong,#c9bfa0);
-    background:var(--sand); color:var(--ink); font-family:inherit; box-sizing:border-box;
-  }
-  .login-card button{
-    width:100%; margin-top:18px; background:var(--brick); color:#fff; border:none;
-    border-radius:6px; padding:10px; font-size:14px; font-weight:650; cursor:pointer; font-family:inherit;
-  }
-  .login-card button:hover{ background:var(--brick-dark); }
-  .login-card button:disabled{ opacity:0.6; cursor:default; }
-  .login-error{ color:var(--brick); font-size:12px; margin-top:10px; min-height:14px; }
-
-  #app[hidden]{ display:none; }
-  .session-bar{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    margin-top:10px; font-size:11px; color:#c9bfa6;
-  }
-  #logout{
-    background:none; border:1px solid #6b6154; color:#e4ddd2; border-radius:20px;
-    font-size:11px; padding:4px 12px; cursor:pointer; font-family:inherit;
-  }
-  #logout:hover{ background:rgba(255,255,255,0.08); }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6770,#9fb0ba);--pan:light-dark(#E8EDF5,#1b2a32);--red:#e3120b;--sl:#173A66;--acc:#91AE3C;--ok:#2f7d4f;--line:light-dark(#cfd9de,#2c3d46)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:3px solid var(--acc)}
+header h1{margin:0;font:600 26px/1.05 Georgia,serif}
+main{max-width:1240px;margin:0 auto;padding:16px}
+section{background:var(--pan);border-radius:8px;padding:14px;margin-bottom:16px}
+h2{margin:0 0 10px;font:600 20px/1.2 Georgia,serif}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--sl);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.red{background:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+td input{min-width:90px;text-align:right}
+tr.warn td{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.bar i.over{background:var(--red)}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.big{font:600 28px/1 Georgia,serif}
+.msg{padding:10px;border-radius:6px;margin:10px 0;display:none}
+.msg.err{display:block;background:color-mix(in srgb,var(--red) 18%,transparent)}
+.msg.ok{display:block;background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bg);border:1px solid var(--line)}
+.chip.pagado{border-color:var(--ok);color:var(--ok)}.chip.cancelado{color:var(--mut)}.chip.por_autorizar{border-color:var(--red);color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{min-height:36px;padding:0 10px;font-size:14px}
+.hide{display:none!important}
+small{color:var(--mut)}
+@media(max-width:600px){header h1{font-size:22px}}
 </style>
 </head>
 <body>
+<header><h1>PRS · Destajos</h1><div id="who"></div></header>
+<main>
 
-<div id="login-screen">
-  <form class="login-card" id="login-form">
-    <h1>Control de Destajos — PRS</h1>
-    <p>Acceso restringido — inicia sesión para continuar.</p>
-    <label for="login-email">Correo</label>
-    <input type="email" id="login-email" autocomplete="username" required>
-    <label for="login-password">Contraseña</label>
-    <input type="password" id="login-password" autocomplete="current-password" required>
-    <button type="submit" id="login-submit">Entrar</button>
-    <div class="login-error" id="login-error"></div>
-  </form>
-</div>
-
-<div id="app" hidden>
-
-<header>
-  <h1>Control de Destajos — PRS</h1>
-  <div class="sub">Todos los montos son pagos reales negociados con el destajista</div>
-  <div class="session-bar">
-    <span id="session-email"></span>
-    <button id="logout">Salir</button>
+<section id="login">
+  <h2>Entrar</h2>
+  <p><small>Usa el mismo correo y contraseña de la app de gastos.</small></p>
+  <div class="row">
+    <div><label for="em">Correo</label><input id="em" type="email" autocomplete="username"></div>
+    <div><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password"></div>
   </div>
-</header>
+  <button id="btnLogin">Entrar</button>
+  <div id="loginMsg" class="msg"></div>
+</section>
 
-<div class="wrap">
-
-  <div class="chips" id="chips"></div>
-
-  <div class="panel">
-    <div class="filters">
-      <select id="f-obra"><option value="">Todas las obras</option></select>
-      <select id="f-destajista"><option value="">Todos los destajistas</option></select>
-      <button type="button" id="corte-btn" class="corte-trigger">Todos los cortes</button>
-      <button class="clear" onclick="clearFilters()">Limpiar filtros</button>
+<div id="app" class="hide">
+  <section>
+    <h2>Registrar corte semanal</h2>
+    <div class="row">
+      <div><label for="obra">Obra</label><select id="obra"></select></div>
+      <div><label for="cuad">Cuadrilla</label><select id="cuad"></select></div>
+      <div><label for="fecha">Fecha de corte</label><input id="fecha" type="date"></div>
     </div>
-    <div class="scroll-hint">← desliza para ver más →</div>
-
-    <div id="corte-modal" class="modal-overlay" hidden>
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2>Filtrar por corte</h2>
-          <button type="button" id="corte-modal-close" class="modal-close">✕</button>
-        </div>
-        <div class="ms-quick">
-          <button type="button" class="quick-btn" data-n="4">Últimas 4 semanas</button>
-          <button type="button" class="quick-btn" data-n="8">Últimas 8 semanas</button>
-          <button type="button" class="quick-btn" data-n="12">Últimas 12 semanas</button>
-          <button type="button" class="quick-btn" data-n="0">Todas</button>
-        </div>
-        <div id="corte-options" class="ms-options"></div>
-        <button type="button" id="corte-apply">Aplicar</button>
-      </div>
-    </div>
-    <div id="table-holder">
-      <table id="tbl">
-        <thead>
-          <tr>
-            <th data-k="fecha_corte">Corte</th>
-            <th data-k="obra">Obra</th>
-            <th data-k="destajista">Destajista</th>
-            <th data-k="concepto">Concepto</th>
-            <th class="num" data-k="volumen">Volumen</th>
-            <th data-k="unidad">Unidad</th>
-            <th class="num" data-k="precio_unitario">P.U.</th>
-            <th class="num" data-k="importe">Importe</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Concepto</th><th>Unidad</th><th class="n">Contratado</th><th class="n">Acumulado</th><th class="n">Saldo</th><th class="n">Precio</th><th class="n">Esta semana</th><th class="n">Importe</th></tr></thead>
+        <tbody id="conc"></tbody>
       </table>
-      <div class="empty" id="empty" style="display:none;">Sin registros con estos filtros.</div>
     </div>
-  </div>
+    <div class="row" style="margin-top:12px">
+      <div><label for="desc">Descuentos (IMSS u otros)</label><input id="desc" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+      <div><label for="notas">Notas</label><input id="notas" type="text"></div>
+    </div>
+    <div class="tot">
+      <div><small>Total a pagar</small><div class="big" id="total">$0.00</div><small id="aviso"></small></div>
+      <button id="btnGuardar">Registrar corte</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </section>
 
+  <section>
+    <h2>Cortes de la obra</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Fecha</th><th>Cuadrilla</th><th class="n">Subtotal</th><th class="n">Desc.</th><th class="n">Total</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="cortes"></tbody>
+      </table>
+    </div>
+    <div id="pagoBox" class="row hide" style="margin-top:12px">
+      <div><label for="caja">Caja que paga</label><select id="caja"></select></div>
+      <div><label for="fpago">Fecha de pago</label><input id="fpago" type="date"></div>
+    </div>
+    <div id="msg2" class="msg"></div>
+  </section>
 </div>
+</main>
 
-<footer>prs-destajos - datos en vivo desde Supabase</footer>
-
-</div><!-- /#app -->
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL = "https://kzeculiumpoaeoanwscd.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZWN1bGl1bXBvYWVvYW53c2NkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MTAwODAsImV4cCI6MjA5NTk4NjA4MH0.egJ7PLjP7bWJ5Cs9xp7uZ9sECNiOfDx29d03Cs2rZQE";
+{
+const URL_SB = 'https://kzeculiumpoaeoanwscd.supabase.co';
+const KEY = 'sb_publishable_i0WBoZq-Zyz1K_-bPysD4w_vUGbNQgS';
+const sb = supabase.createClient(URL_SB, KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mx = n => Number(n || 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
+const nf = n => Number(n || 0).toLocaleString('es-MX', {maximumFractionDigits:2});
+const hoy = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+let yo = null, filas = [];
 
-let allRows = [];
-let sortKey = "fecha_corte";
-let sortDir = 1;
+function show(el, txt, ok){ const m = $(el); m.textContent = txt; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
 
-// ---- Sesion (Supabase Auth) ----
-const SESSION_KEY = "prs_destajos_session";
-let SESSION = null;
-
-function loadSession(){
-  try{
-    const raw = localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch(e){ return null; }
-}
-function saveSession(s){
-  SESSION = s;
-  try{ localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch(e){}
-}
-function clearSession(){
-  SESSION = null;
-  try{ localStorage.removeItem(SESSION_KEY); } catch(e){}
-}
-
-async function authRequest(grantType, body){
-  const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=" + grantType, {
-    method: "POST",
-    headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  const data = await res.json().catch(() => ({}));
-  if(!res.ok) throw new Error(data.error_description || data.msg || "No se pudo iniciar sesion.");
-  return data;
-}
-
-async function doLogin(email, password){
-  const data = await authRequest("password", { email, password });
-  saveSession({
-    access_token: data.access_token,
-    refresh_token: data.refresh_token,
-    expires_at: Date.now() + (data.expires_in * 1000),
-    email: (data.user && data.user.email) || email
-  });
-}
-
-async function doRefresh(){
-  if(!SESSION || !SESSION.refresh_token) return false;
-  try{
-    const data = await authRequest("refresh_token", { refresh_token: SESSION.refresh_token });
-    saveSession({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in * 1000),
-      email: (data.user && data.user.email) || SESSION.email
-    });
-    return true;
-  } catch(e){ return false; }
-}
-
-async function ensureSession(){
-  SESSION = loadSession();
-  if(!SESSION) return false;
-  if(Date.now() > SESSION.expires_at - 120000){
-    const ok = await doRefresh();
-    if(!ok){ clearSession(); return false; }
+async function arrancar(){
+  const { data:{ user } } = await sb.auth.getUser();
+  if (!user) return;
+  const { data } = await sb.from('usuarios_app').select('nombre,iniciales,es_admin,modulos').eq('user_id', user.id).maybeSingle();
+  yo = data;
+  if (!yo || !(yo.es_admin || (yo.modulos || []).includes('destajos'))) {
+    show('loginMsg', 'Tu usuario no tiene acceso a destajos. Pídele a Jorge que lo active.'); await sb.auth.signOut(); return;
   }
-  return true;
-}
-
-function showLogin(msg){
-  document.getElementById("app").hidden = true;
-  document.getElementById("login-screen").hidden = false;
-  document.getElementById("login-error").textContent = msg || "";
-}
-function showApp(){
-  document.getElementById("login-screen").hidden = true;
-  document.getElementById("app").hidden = false;
-  document.getElementById("session-email").textContent = SESSION.email || "";
-}
-
-async function loadData(){
-  const ok = await ensureSession();
-  if(!ok){ showLogin(); return; }
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/destajos?select=*&order=fecha_corte.asc`, {
-    headers: {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SESSION.access_token}`
-    }
-  });
-  if(res.status === 401){
-    clearSession();
-    showLogin("Tu sesion expiro, inicia sesion de nuevo.");
-    return;
+  $('login').classList.add('hide'); $('app').classList.remove('hide');
+  $('who').innerHTML = esc(yo.nombre) + ' <button class="sec" id="btnSalir">Salir</button>';
+  $('btnSalir').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  $('fecha').value = hoy(); $('fpago').value = hoy();
+  const { data: obras, error } = await sb.from('destajo_obras').select('codigo_obra').eq('activa', true).order('codigo_obra');
+  if (error) return show('msg', error.message);
+  $('obra').innerHTML = (obras || []).map(o => `<option>${esc(o.codigo_obra)}</option>`).join('') || '<option value="">Sin obras con destajo</option>';
+  if (yo.es_admin) {
+    $('pagoBox').classList.remove('hide');
+    const { data: cajas } = await sb.from('cajas_efectivo').select('id,nombre').order('nombre');
+    $('caja').innerHTML = (cajas || []).map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
   }
-  if(!res.ok){
-    document.getElementById('table-holder').innerHTML =
-      `<div class="empty">No se pudo conectar a Supabase (${res.status}).</div>`;
-    return;
-  }
-  allRows = await res.json();
-  populateFilterOptions();
-  render();
+  await cargarObra();
 }
 
-let ALL_CORTES = [];
+async function cargarObra(){
+  const obra = $('obra').value; if (!obra) return;
+  const { data, error } = await sb.from('v_destajo_control').select('*').eq('codigo_obra', obra).order('orden').order('clave');
+  if (error) return show('msg', error.message);
+  filas = data || [];
+  const cuads = [...new Set(filas.map(f => f.cuadrilla))];
+  const prev = $('cuad').value;
+  $('cuad').innerHTML = cuads.map(c => `<option>${esc(c)}</option>`).join('');
+  if (cuads.includes(prev)) $('cuad').value = prev;
+  pintar(); cargarCortes();
+}
 
-function populateFilterOptions(){
-  const obras = [...new Set(allRows.map(r=>r.obra).filter(Boolean))].sort();
-  const destajistas = [...new Set(allRows.map(r=>r.destajista).filter(Boolean))].sort();
-  ALL_CORTES = [...new Set(allRows.map(r=>r.fecha_corte).filter(Boolean))].sort().reverse();
-  const fObra = document.getElementById('f-obra');
-  const fDest = document.getElementById('f-destajista');
-  obras.forEach(o=>{
-    const opt = document.createElement('option');
-    opt.value = o; opt.textContent = o;
-    fObra.appendChild(opt);
+function pintar(){
+  const c = $('cuad').value;
+  const fs = filas.filter(f => f.cuadrilla === c);
+  $('conc').innerHTML = fs.map(f => {
+    const p = Math.min(100, Number(f.pct_avance || 0));
+    return `<tr data-id="${esc(f.concepto_id)}">
+      <td>${esc(f.clave ? f.clave + ' ' : '')}${esc(f.descripcion)}<div class="bar"><i style="width:${p}%" class="${f.pct_avance > 100 ? 'over' : ''}"></i></div><small>${nf(f.pct_avance)}%</small></td>
+      <td>${esc(f.unidad)}</td><td class="n">${nf(f.volumen_asignado)}</td><td class="n">${nf(f.volumen_acumulado)}</td>
+      <td class="n">${nf(f.volumen_saldo)}</td><td class="n">${mx(f.precio)}</td>
+      <td class="n"><input type="number" inputmode="decimal" min="0" step="0.01" aria-label="Volumen esta semana"></td>
+      <td class="n imp">$0.00</td></tr>`;
+  }).join('') || '<tr><td colspan="8">Sin conceptos asignados a esta cuadrilla.</td></tr>';
+  calc();
+}
+
+function calc(){
+  const c = $('cuad').value; let sub = 0, rebasa = 0;
+  document.querySelectorAll('#conc tr[data-id]').forEach(tr => {
+    const f = filas.find(x => x.concepto_id === tr.dataset.id && x.cuadrilla === c);
+    const v = Number(tr.querySelector('input').value || 0);
+    const imp = Math.round(v * f.precio * 100) / 100; sub += imp;
+    tr.querySelector('.imp').textContent = mx(imp);
+    const over = v > 0 && (Number(f.volumen_acumulado) + v) > Number(f.volumen_asignado);
+    tr.classList.toggle('warn', over); if (over) rebasa++;
   });
-  destajistas.forEach(d=>{
-    const opt = document.createElement('option');
-    opt.value = d; opt.textContent = d;
-    fDest.appendChild(opt);
-  });
-  buildCorteOptions();
+  const tot = sub - Number($('desc').value || 0);
+  $('total').textContent = mx(tot);
+  $('aviso').textContent = rebasa ? `${rebasa} concepto(s) rebasan el volumen contratado. El corte queda para revisión de Jorge.` : '';
 }
 
-// ---- Filtro de corte (selección múltiple) ----
-const SELECTED_CORTES = new Set();
-
-function buildCorteOptions(){
-  const holder = document.getElementById('corte-options');
-  holder.innerHTML = '';
-  ALL_CORTES.forEach(c=>{
-    const label = document.createElement('label');
-    label.className = 'ms-option';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.value = c;
-    cb.checked = SELECTED_CORTES.has(c);
-    cb.addEventListener('change', ()=>{
-      if(cb.checked) SELECTED_CORTES.add(c); else SELECTED_CORTES.delete(c);
-      updateCorteLabel();
-      render();
-    });
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(fmtDate(c)));
-    holder.appendChild(label);
-  });
-  updateCorteLabel();
+async function guardar(){
+  const avances = [...document.querySelectorAll('#conc tr[data-id]')]
+    .map(tr => ({ concepto_id: tr.dataset.id, volumen: Number(tr.querySelector('input').value || 0) }))
+    .filter(a => a.volumen > 0);
+  if (!avances.length) return show('msg', 'Captura el volumen de al menos un concepto.');
+  $('btnGuardar').disabled = true;
+  const { error } = await sb.rpc('registrar_corte_destajo', { p: {
+    codigo_obra: $('obra').value, cuadrilla: $('cuad').value, fecha_corte: $('fecha').value,
+    descuentos: Number($('desc').value || 0), notas: $('notas').value, avances } });
+  $('btnGuardar').disabled = false;
+  if (error) return show('msg', error.message);
+  show('msg', 'Corte registrado. Queda pendiente de autorización.', true);
+  $('desc').value = 0; $('notas').value = '';
+  await cargarObra();
 }
 
-function updateCorteLabel(){
-  const btn = document.getElementById('corte-btn');
-  if(SELECTED_CORTES.size === 0){
-    btn.textContent = 'Todos los cortes';
-  } else if(SELECTED_CORTES.size === 1){
-    btn.textContent = 'Corte: ' + fmtDate([...SELECTED_CORTES][0]);
-  } else {
-    btn.textContent = SELECTED_CORTES.size + ' cortes seleccionados';
-  }
+async function cargarCortes(){
+  const { data, error } = await sb.from('destajo_cortes').select('id,fecha_corte,cuadrilla,subtotal,descuentos,total,estado,rebasa_volumen')
+    .eq('codigo_obra', $('obra').value).order('fecha_corte', { ascending:false }).limit(60);
+  if (error) return show('msg2', error.message);
+  const ad = yo.es_admin;
+  $('cortes').innerHTML = (data || []).map(k => `<tr>
+    <td>${esc(k.fecha_corte)}</td><td>${esc(k.cuadrilla)}${k.rebasa_volumen ? ' <span class="chip por_autorizar">rebasa</span>' : ''}</td>
+    <td class="n">${mx(k.subtotal)}</td><td class="n">${mx(k.descuentos)}</td><td class="n">${mx(k.total)}</td>
+    <td><span class="chip ${esc(k.estado)}">${esc(k.estado.replace('_',' '))}</span></td>
+    <td>${ad ? `<div class="acts">
+      ${k.estado === 'por_autorizar' ? `<button data-a="aut" data-id="${esc(k.id)}">Autorizar</button>` : ''}
+      ${k.estado === 'autorizado' ? `<button data-a="pag" data-id="${esc(k.id)}">Pagar</button>` : ''}
+      ${['por_autorizar','autorizado'].includes(k.estado) ? `<button class="sec" data-a="can" data-id="${esc(k.id)}">Cancelar</button>` : ''}
+    </div>` : ''}</td></tr>`).join('') || '<tr><td colspan="7">Sin cortes registrados.</td></tr>';
 }
 
-function setCorteSelection(cortesToSelect){
-  SELECTED_CORTES.clear();
-  cortesToSelect.forEach(c=>SELECTED_CORTES.add(c));
-  document.querySelectorAll('#corte-options input[type=checkbox]').forEach(cb=>{
-    cb.checked = SELECTED_CORTES.has(cb.value);
-  });
-  updateCorteLabel();
-  render();
+async function accion(e){
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  b.disabled = true; let r;
+  if (b.dataset.a === 'aut') r = await sb.rpc('autorizar_corte_destajo', { p_id: b.dataset.id, p_estado: 'autorizado' });
+  if (b.dataset.a === 'can') r = await sb.rpc('autorizar_corte_destajo', { p_id: b.dataset.id, p_estado: 'cancelado' });
+  if (b.dataset.a === 'pag') r = await sb.rpc('pagar_corte_destajo', { p_id: b.dataset.id, p_caja: $('caja').value, p_fecha: $('fpago').value });
+  if (r.error) { b.disabled = false; return show('msg2', r.error.message); }
+  show('msg2', b.dataset.a === 'pag' ? 'Pago registrado como egreso de la caja, cargado a la obra.' : 'Corte actualizado.', true);
+  await cargarObra();
 }
 
-function currentFilters(){
-  return {
-    obra: document.getElementById('f-obra').value,
-    destajista: document.getElementById('f-destajista').value,
-  };
-}
-
-function filteredRows(){
-  const f = currentFilters();
-  return allRows.filter(r=>{
-    if(f.obra && r.obra !== f.obra) return false;
-    if(f.destajista && r.destajista !== f.destajista) return false;
-    if(SELECTED_CORTES.size > 0 && !SELECTED_CORTES.has(r.fecha_corte)) return false;
-    return true;
-  });
-}
-
-function fmtMoney(n){
-  if(n === null || n === undefined) return "";
-  const num = Number(n);
-  const sign = num < 0 ? "-" : "";
-  return sign + "$" + Math.abs(num).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
-}
-
-function fmtDate(d){
-  if(!d) return "";
-  const [y,m,day] = d.split('-');
-  return `${day}/${m}/${y}`;
-}
-
-function render(){
-  const rows = filteredRows();
-  renderChips(rows);
-  renderTable(rows);
-}
-
-function renderChips(rows){
-  const totalPagado = rows.reduce((s,r)=> s + Number(r.importe || 0), 0);
-  const obrasSet = new Set(rows.map(r=>r.obra).filter(Boolean));
-  const destajistasSet = new Set(rows.map(r=>r.destajista).filter(Boolean));
-  const cortesSet = new Set(rows.map(r=> r.obra+'|'+r.destajista+'|'+r.fecha_corte));
-
-  const chips = [
-    {label:'Total pagado', value: fmtMoney(totalPagado), cls:'brick'},
-    {label:'Obras', value: obrasSet.size, cls:'moss'},
-    {label:'Destajistas', value: destajistasSet.size, cls:'moss'},
-    {label:'Cortes registrados', value: cortesSet.size, cls:'moss'},
-  ];
-
-  document.getElementById('chips').innerHTML = chips.map(c=>`
-    <div class="chip ${c.cls==='moss'?'moss':''}">
-      <div class="label">${c.label}</div>
-      <div class="value">${c.value}</div>
-    </div>
-  `).join('');
-}
-
-function renderTable(rows){
-  const tbody = document.getElementById('tbody');
-  const empty = document.getElementById('empty');
-
-  if(rows.length === 0){
-    tbody.innerHTML = "";
-    empty.style.display = "block";
-    return;
-  }
-  empty.style.display = "none";
-
-  // group by corte (obra + destajista + fecha_corte), preserving chronological order
-  const groups = new Map();
-  const orderedKeys = [];
-  rows.forEach(r=>{
-    const key = `${r.obra}|${r.destajista}|${r.fecha_corte}`;
-    if(!groups.has(key)){
-      groups.set(key, []);
-      orderedKeys.push(key);
-    }
-    groups.get(key).push(r);
-  });
-
-  orderedKeys.sort((a,b)=>{
-    const da = a.split('|')[2], db = b.split('|')[2];
-    return sortDir * (da < db ? -1 : da > db ? 1 : 0);
-  });
-
-  let html = "";
-  orderedKeys.forEach(key=>{
-    const [obra, destajista, fecha] = key.split('|');
-    const items = groups.get(key);
-    const total = items.reduce((s,r)=> s + Number(r.importe||0), 0);
-
-    items.forEach(r=>{
-      const isImss = (r.concepto||'').toUpperCase() === 'IMSS';
-      html += `<tr class="${isImss?'imss':''}">
-        <td>${fmtDate(r.fecha_corte)}</td>
-        <td>${r.obra||''}</td>
-        <td>${r.destajista||''}</td>
-        <td class="wrap-text">${r.concepto||''}</td>
-        <td class="num">${r.volumen ?? ''}</td>
-        <td>${r.unidad||''}</td>
-        <td class="num">${r.precio_unitario!=null ? fmtMoney(r.precio_unitario) : ''}</td>
-        <td class="num">${fmtMoney(r.importe)}</td>
-      </tr>`;
-    });
-
-    html += `<tr class="semana-head">
-      <td colspan="7">Total pagado — ${destajista} — corte ${fmtDate(fecha)} (${obra})</td>
-      <td class="num">${fmtMoney(total)}</td>
-    </tr>`;
-  });
-
-  tbody.innerHTML = html;
-}
-
-function clearFilters(){
-  document.getElementById('f-obra').value = "";
-  document.getElementById('f-destajista').value = "";
-  setCorteSelection([]);
-  render();
-}
-
-document.getElementById('f-obra').addEventListener('change', render);
-document.getElementById('f-destajista').addEventListener('change', render);
-
-document.getElementById('corte-btn').addEventListener('click', ()=>{
-  document.getElementById('corte-modal').hidden = false;
+$('btnLogin').addEventListener('click', async () => {
+  const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  if (error) return show('loginMsg', 'No se pudo entrar: ' + error.message);
+  arrancar();
 });
-document.getElementById('corte-modal-close').addEventListener('click', ()=>{
-  document.getElementById('corte-modal').hidden = true;
-});
-document.getElementById('corte-apply').addEventListener('click', ()=>{
-  document.getElementById('corte-modal').hidden = true;
-});
-document.getElementById('corte-modal').addEventListener('click', (e)=>{
-  if(e.target.id === 'corte-modal') e.target.hidden = true;
-});
-document.querySelectorAll('.quick-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const n = Number(btn.dataset.n);
-    if(n === 0){ setCorteSelection([]); }
-    else { setCorteSelection(ALL_CORTES.slice(0, n)); }
-  });
-});
-
-document.querySelectorAll('thead th').forEach(th=>{
-  th.addEventListener('click', ()=>{
-    sortDir = sortDir * -1;
-    render();
-  });
-});
-
-document.getElementById("logout").addEventListener("click", () => {
-  clearSession();
-  showLogin();
-});
-
-document.getElementById("login-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = document.getElementById("login-email").value.trim();
-  const password = document.getElementById("login-password").value;
-  const btn = document.getElementById("login-submit");
-  const errorBox = document.getElementById("login-error");
-  errorBox.textContent = "";
-  btn.disabled = true;
-  btn.textContent = "Entrando...";
-  try {
-    await doLogin(email, password);
-    showApp();
-    loadData();
-  } catch(err){
-    errorBox.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Entrar";
-  }
-});
-
-(async () => {
-  const ok = await ensureSession();
-  if(ok){ showApp(); loadData(); }
-  else { showLogin(); }
-})();
+$('obra').addEventListener('change', cargarObra);
+$('cuad').addEventListener('change', pintar);
+$('conc').addEventListener('input', calc);
+$('desc').addEventListener('input', calc);
+$('btnGuardar').addEventListener('click', guardar);
+$('cortes').addEventListener('click', accion);
+arrancar();
+}
 </script>
 </body>
 </html>
